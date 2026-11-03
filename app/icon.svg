@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#fbfcfd" stroke="#8d98a6" stroke-width="4"/>
+  <g font-family="'Latin Modern Roman','Computer Modern',Georgia,'Times New Roman',serif" font-size="30" fill="#16202c">
+    <text x="6" y="36">T</text>
+    <text x="22.5" y="43">E</text>
+    <text x="40" y="36">X</text>
+  </g>
+</svg>
