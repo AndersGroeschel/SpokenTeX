@@ -1,23 +1,56 @@
 # SpokenTeX
 
-Speak math out loud and watch it turn into LaTeX on a whiteboard. Next.js (App Router) + Tailwind CSS v4 + KaTeX.
+Speak math out loud and watch it turn into LaTeX on a whiteboard. Built for people who find typing hard,
+so they can still do technical homework. The spoken-math → LaTeX translation is a deterministic,
+rule-based parser: no language models are involved.
+
+Next.js (App Router) + Tailwind CSS v4 + KaTeX.
 
 ## Develop
 
 ```bash
 npm install
-npm run dev   # http://localhost:3000
+npm run dev        # http://localhost:3000
+npm test           # parser tests (vitest)
+npm run typecheck
+npm run lint
 ```
 
 Speech recognition uses the browser's Web Speech API (Chrome, Edge, Safari).
 
 ## Layout
 
-- `app/page.tsx`: the whiteboard markup (client component)
-- `app/globals.css`: Tailwind import + the board styles (in `@layer components`, so Tailwind utilities override them)
-- `lib/spokentex/engine.js`: the spoken-math → LaTeX parser (pure, no DOM)
-- `lib/spokentex/board.js`: UI wiring: speech, cursor, board, export, localStorage
-- `SpokenTeX.html`: the original single-file version, kept for reference
+```
+lib/spokentex/          the engine: pure functions, no DOM
+  index.ts              public API: convert, tokenize, feed, KW, PH
+  types.ts              Token, KwDef, Item, ConvertOpts
+  lexicon/              vocabulary: what each spoken phrase means
+    registry.ts         KW / PH tables and the def() helpers
+    core.ts             relations, operators, structure, calculus, linear algebra, functions
+    science.ts          physics / thermo / aero / astro constants, units, named equations
+    words.ts            Greek letters, mishearing aliases, number words, typed symbols
+  tokenizer.ts          spoken text -> tokens (longest phrase match)
+  parser.ts             tokens -> TeX (recursive descent; grammar sketch at the top)
+  buffer.ts             dictation buffer: cursor and voice commands ("backspace", "end equation")
+lib/board.ts            UI wiring: speech, cursor, board, export, localStorage
+app/page.tsx            the whiteboard markup
+app/globals.css         Tailwind import + board styles
+tests/                  convert examples + corpus snapshot, lexicon checks, buffer commands
+SpokenTeX.html          the original single-file version, kept for reference
+```
+
+## Adding vocabulary
+
+Add a line to the right file in `lib/spokentex/lexicon/`, e.g.
+
+```ts
+sym(['golden ratio'], 'golden', '\\varphi');
+```
+
+Each phrase may belong to only one keyword (the lexicon throws on a duplicate). `npm test` checks that
+every phrase produces TeX KaTeX can render, alone and in context. Add the phrases you care about to
+`tests/corpus.ts`; if a change alters the corpus snapshot, review the diff and accept it with
+`npm test -- -u`.
 
 ## Deploy
 

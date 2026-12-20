@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { initBoard } from "@/lib/spokentex/board";
+import { initBoard } from "@/lib/board";
 
 const PENS = [
   { color: "#16202c", label: "Black marker" },
@@ -24,7 +24,7 @@ export default function Home() {
               <span>Writing now</span>
               <span className="rec" id="recTag">● listening</span>
               <span id="hintCmd">
-                say &quot;end equation&quot; to finish it. Click a word gap to move the cursor.
+                Say &quot;end equation&quot; to finish it. Click a word gap to move the cursor.
               </span>
             </div>
             <div className="cur-math" id="curMath"></div>

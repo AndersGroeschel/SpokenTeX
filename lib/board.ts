@@ -2,7 +2,7 @@
 // the Web Speech API and localStorage. Call initBoard() once the markup is mounted;
 // it returns a cleanup function.
 import katex from 'katex';
-import { convert, tokenize, feed, KW } from './engine';
+import { convert, tokenize, feed, cleanInterim, ERASE_BOARD, KW } from './spokentex';
 
 // Minimal Web Speech API types (not part of TypeScript's DOM lib).
 interface SpeechResultList {
@@ -191,7 +191,7 @@ export function initBoard(): () => void {
   }
   function takeSpeech(text: string) {
     const low = text.toLowerCase().replace(/[.,!?]+$/, '').trim();
-    if (/^(erase board|clear board|erase the board|clear worksheet)$/.test(low)) { entries = []; save(); drawBoard(); return; }
+    if (ERASE_BOARD.test(low)) { entries = []; save(); drawBoard(); return; }
     commitPend();
     const r = feed({ words, cur }, text);
     r.commits.forEach(c => entries.push({ spoken: c, keep: keep() }));
@@ -226,8 +226,7 @@ export function initBoard(): () => void {
           const res = ev.results[i], t = res[0].transcript;
           if (res.isFinal) takeSpeech(t.trim()); else im += t;
         }
-        interim = im.trim().replace(/\b(end equation|finish equation|next equation|back ?space|scratch that|forward delete|(?:move|cursor|go|jump) .*)$/i, '').trim();
-        interim = interim.replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/(\d),(?=\d{3}(?!\d))/g, '$1');
+        interim = cleanInterim(im);
         drawCurrent();
       };
       r.onerror = ev => {
