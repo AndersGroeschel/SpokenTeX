@@ -6,8 +6,9 @@
 //   parser      tokens -> TeX
 //   buffer      dictation buffer with cursor and voice commands
 export { convert } from './parser';
-export { tokenize } from './tokenizer';
+export { tokenize, classifyWords } from './tokenizer';
+export type { WordRole } from './tokenizer';
 export { feed, cleanInterim, ERASE_BOARD } from './buffer';
-export type { BufferState, FeedResult } from './buffer';
+export type { BufferState, BufferEvent, FeedResult, Fix } from './buffer';
 export { KW, PH } from './lexicon';
 export type * from './types';

@@ -111,3 +111,34 @@ function postPass(toks: Token[]): Token[] {
   }
   return out;
 }
+
+/** How the parser reads a dictated word; drives the word colours in the editor. */
+export type WordRole = 'keyword' | 'symbol' | 'text' | 'filler';
+
+/**
+ * Classify each word of a dictation buffer, using the same phrase matching as tokenize():
+ * every word of a multi-word phrase ("square root of") is a keyword.
+ */
+export function classifyWords(words: string[], opts: ConvertOpts = {}): WordRole[] {
+  const roles: WordRole[] = [];
+  for (let i = 0; i < words.length;) {
+    const w = words[i];
+    if (!/^[A-Za-z']+$/.test(w)) { roles.push('symbol'); i++; continue; }
+    const n = matchPhrase(words, i);
+    if (n) {
+      const isText = PH[words.slice(i, i + n).join(' ').toLowerCase()] === 'text';
+      for (let k = 0; k < n; k++) roles.push(isText ? 'text' : 'keyword');
+      i += n;
+      if (isText) { // "text ... end text" is literal
+        while (i < words.length && words[i].toLowerCase() !== 'end') { roles.push('text'); i++; }
+        if (i < words.length) { roles.push('keyword'); i++; } // "end"
+        if (i < words.length && words[i].toLowerCase() === 'text') { roles.push('keyword'); i++; }
+      }
+      continue;
+    }
+    if (FILLER.has(w.toLowerCase())) roles.push('filler');
+    else roles.push(wordTok(w, opts.keepCase).k === 'word' ? 'text' : 'symbol');
+    i++;
+  }
+  return roles;
+}

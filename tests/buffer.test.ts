@@ -5,10 +5,10 @@ const empty = { words: [], cur: 0 };
 
 describe('feed', () => {
   test('inserts words at the cursor', () => {
-    expect(feed({ words: ['x', 'y'], cur: 1 }, 'plus')).toEqual({ words: ['x', 'plus', 'y'], cur: 2, commits: [] });
+    expect(feed({ words: ['x', 'y'], cur: 1 }, 'plus')).toMatchObject({ words: ['x', 'plus', 'y'], cur: 2, commits: [] });
   });
   test('"end equation" commits and clears', () => {
-    expect(feed(empty, 'x squared end equation y')).toEqual({ words: ['y'], cur: 1, commits: ['x squared'] });
+    expect(feed(empty, 'x squared end equation y')).toMatchObject({ words: ['y'], cur: 1, commits: ['x squared'] });
   });
   test('backspace, scratch that, forward delete', () => {
     expect(feed(empty, 'a b c backspace').words).toEqual(['a', 'b']);
@@ -33,5 +33,16 @@ describe('cleanInterim', () => {
   test('hides a control phrase still being spoken', () => {
     expect(cleanInterim('x plus 1 end equation')).toBe('x plus 1');
     expect(cleanInterim('x move left')).toBe('x');
+  });
+});
+
+describe('feed: fixes and UI events', () => {
+  test('reports each mishearing it corrects', () => {
+    expect(feed(empty, 'sign x').fixes).toEqual([{ heard: 'sign', shown: 'sin' }]);
+  });
+  test('show / hide commands are events, not words', () => {
+    const r = feed(empty, 'x show commands plus hide commands');
+    expect(r.words).toEqual(['x', 'plus']);
+    expect(r.events).toEqual(['show-commands', 'hide-commands']);
   });
 });

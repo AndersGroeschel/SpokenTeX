@@ -1,6 +1,6 @@
 # SpokenTeX
 
-Speak math out loud and watch it turn into LaTeX on a whiteboard. Built for people who find typing hard,
+Speak math out loud and get LaTeX. Built for people who find typing hard,
 so they can still do technical homework. The spoken-math → LaTeX translation is a deterministic,
 rule-based parser: no language models are involved.
 
@@ -32,10 +32,11 @@ lib/spokentex/          the engine: pure functions, no DOM
   tokenizer.ts          spoken text -> tokens (longest phrase match)
   parser.ts             tokens -> TeX (recursive descent; grammar sketch at the top)
   buffer.ts             dictation buffer: cursor and voice commands ("backspace", "end equation")
-lib/board.ts            UI wiring: speech, cursor, board, export, localStorage
-app/page.tsx            the whiteboard markup
-app/globals.css         Tailwind import + board styles
-tests/                  convert examples + corpus snapshot, lexicon checks, buffer commands
+lib/workspace/          UI state: reducer, next-word suggestions, phrase lists, export
+components/workspace/   React components (sheet, composer, commands, phrase guide)
+app/globals.css         Tailwind theme tokens + math styles
+tests/                  convert examples + corpus snapshot, lexicon, buffer, word roles, UI state
+docs/design.md          UI design: layout, interactions, tokens, future work
 SpokenTeX.html          the original single-file version, kept for reference
 ```
 
