@@ -1,7 +1,7 @@
 'use client';
 // The SpokenTeX workspace: a numbered sheet of equations, the equation being dictated,
 // and an optional commands panel. Design notes: docs/design.md.
-import { useCallback, useEffect, useReducer, useState } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { cleanInterim } from '@/lib/spokentex';
 import { initialState, reducer, type Action } from '@/lib/workspace/state';
 import { download, entryTex, toLatexDocument, toMarkdown } from '@/lib/workspace/export';
@@ -31,6 +31,13 @@ export default function Workspace() {
   const [announce, setAnnounce] = useState('');
 
   useEffect(() => writeStored(KEYS.board, doc.entries.map(e => ({ spoken: e.spoken, keep: e.keep }))), [doc.entries]);
+
+  // The composer is pinned to the bottom; keep a newly added equation in view just above it.
+  const lastCount = useRef(doc.entries.length);
+  useEffect(() => {
+    if (doc.entries.length > lastCount.current) window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    lastCount.current = doc.entries.length;
+  }, [doc.entries.length]);
 
   // Announce new equations to screen readers.
   const dispatch = useCallback((a: Action) => rawDispatch(a), []);
@@ -95,7 +102,7 @@ export default function Workspace() {
       </header>
 
       <div className={'mx-auto flex w-full flex-1 flex-wrap items-start gap-6 p-3 sm:p-6 ' + (doc.commandsOpen ? 'max-w-[1440px]' : 'max-w-[1080px]')}>
-        <main className="flex min-w-0 flex-[999_1_640px] flex-col gap-4">
+        <main className="flex min-w-0 flex-[999_1_640px] flex-col gap-4 self-stretch">
           <Sheet entries={doc.entries} selectedId={doc.selectedId} canEdit={!doc.words.length} dispatch={dispatch} onCopy={t => copy(t, 'LaTeX copied')} />
           <Composer doc={doc} number={count + 1} pend={pend} setPend={setPend} interim={interim} keepCaps={keepCaps}
             dispatch={dispatch} speech={speech} onShowPhrases={() => setGuideOpen(true)} />
