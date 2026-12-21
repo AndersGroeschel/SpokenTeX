@@ -102,7 +102,7 @@ export default function Workspace() {
         </main>
         {doc.commandsOpen && (
           <aside id="commands" aria-labelledby="commands-title"
-            className="sticky top-6 flex min-w-0 max-w-[340px] flex-[1_1_300px] flex-col gap-4 rounded-2xl border border-line bg-white p-5 max-lg:hidden">
+            className="sticky top-6 flex max-h-[calc(100dvh-48px)] min-w-0 max-w-[380px] flex-[1_1_340px] flex-col gap-4 overflow-y-auto overscroll-contain rounded-2xl border border-line bg-white p-5 max-lg:hidden">
             <div className="flex items-center justify-between">
               <h2 id="commands-title" className="m-0 text-base font-semibold">Commands</h2>
               <button type="button" className={btn + ' border-0'} aria-label="Hide commands" onClick={() => dispatch({ type: 'commands', open: false })}><CloseIcon /></button>

@@ -54,3 +54,17 @@ describe('suggestNext', () => {
   test('closed structures fall back to the defaults', () => expect(s('matrix a end matrix times x')).toContain('squared'));
   test('open group', () => expect(s('begin a plus b')[0]).toBe('end'));
 });
+
+describe('commands reference', () => {
+  test('every phrase on the reference sheet renders valid TeX', async () => {
+    const katex = (await import('katex')).default;
+    const { REFERENCE, PHRASE_TOPICS } = await import('../lib/workspace/phrases');
+    const { convert } = await import('../lib/spokentex');
+    const phrases = [...REFERENCE.flatMap(s => s.lines.flatMap(l => l.say.split(', '))), ...PHRASE_TOPICS.flatMap(t => t.phrases)];
+    for (const p of phrases) {
+      const { tex } = convert(p);
+      expect(tex, p).not.toBe('');
+      expect(() => katex.renderToString(tex, { throwOnError: true }), p).not.toThrow();
+    }
+  });
+});

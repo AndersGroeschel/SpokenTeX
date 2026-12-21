@@ -123,7 +123,7 @@ export function Composer({ doc, number, pend, setPend, interim, keepCaps, dispat
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-[15px] font-semibold">
           Commands<span className="rotate-180 transition-transform group-open:rotate-0"><ChevronIcon /></span>
         </summary>
-        <div className="pb-3"><CommandsList onShowPhrases={onShowPhrases} /></div>
+        <div className="max-h-[50dvh] overflow-y-auto overscroll-contain pb-3"><CommandsList onShowPhrases={onShowPhrases} /></div>
       </details>
 
       <div className="flex flex-wrap items-center gap-2.5 border-t border-[#eceef2] pt-4">

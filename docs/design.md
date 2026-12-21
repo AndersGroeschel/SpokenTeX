@@ -22,7 +22,7 @@ Design canvas: https://claude.ai/artifact/Sq94DzEa6vZdkJRevCqA6h
 │ ┌ sheet ───────────────────────────────┐  ┌ commands (optional) ┐     │
 │ │ (1)  x² + 2x                         │  │ end equation  …     │     │
 │ │ (2)  ∫₀¹ x dx          ← selected    │  │ backspace     …     │     │
-│ └──────────────────────────────────────┘  │ …                   │     │
+│ └──────────────────────────────────────┘  │ Calculus            │     │
 │ ┌ composer ────────────────────────────┐  │ All math phrases    │     │
 │ │ (3)  live preview                    │  └─────────────────────┘     │
 │ │ [x] [squared] [plus] |               │                              │
@@ -44,10 +44,13 @@ Design canvas: https://claude.ai/artifact/Sq94DzEa6vZdkJRevCqA6h
   - the controls.
 
   On phones it sticks to the bottom of the screen.
-- **Commands panel.** Closed by default. When open, it docks to the right of the composer, so you can read it
-  while dictating. On phones it is a collapsed row inside the composer. Say "show commands" or
-  "hide commands" to toggle it.
-- **Phrase guide.** A side sheet opened by "All math phrases". It has search and topic tabs (Algebra,
+- **Commands panel.** A reference sheet you can read while dictating. It lists the editing commands, then
+  example phrases grouped by topic (Structure, Algebra, Calculus, Linear algebra, Engineering, Physics), like a
+  printed cheat sheet. It is closed by default. When open, it docks to the right of the composer and scrolls on
+  its own. On phones it is a collapsed row inside the composer. Say "show commands" or "hide commands" to
+  toggle it. The content is `REFERENCE` in `lib/workspace/phrases.ts`, and a test checks that every phrase
+  on it renders.
+- **Phrase guide.** A side sheet opened by "Search all phrases". It has search and topic tabs (Algebra,
   Calculus, Linear algebra, Physics, Engineering, Commands). Each row shows what to say and what you get,
   plus an Insert button. The "You get" column is rendered by the real parser, so it can't go out of date.
 
