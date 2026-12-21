@@ -84,7 +84,7 @@ export function Composer({ doc, number, pend, setPend, interim, keepCaps, dispat
 
   return (
     <section aria-label={`Equation ${number}, being written`}
-      className="flex flex-col gap-4 rounded-2xl border-2 border-accent bg-white p-4 shadow-[0_10px_30px_rgba(18,24,38,.08)] max-lg:sticky max-lg:bottom-2 sm:p-6">
+      className="flex flex-col gap-4 rounded-2xl border-2 border-accent bg-white p-4 shadow-[0_10px_30px_rgba(18,24,38,.08),0_24px_0_0_var(--color-ground)] sticky bottom-2 mt-auto sm:bottom-6 sm:p-6">
       <div className="flex items-center gap-5">
         <span className="w-8 shrink-0 font-mono text-[15px] text-accent">({number})</span>
         <div className="flex min-h-24 min-w-0 flex-1 items-center overflow-x-auto" aria-live="polite">

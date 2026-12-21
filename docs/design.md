@@ -43,7 +43,8 @@ Design canvas: https://claude.ai/artifact/Sq94DzEa6vZdkJRevCqA6h
   - the last spelling correction;
   - the controls.
 
-  On phones it sticks to the bottom of the screen.
+  It is pinned to the bottom of the window on every screen size, even when the sheet is empty, so the
+  input is always in the same place. Adding an equation scrolls the sheet so the new one sits just above it.
 - **Commands panel.** A reference sheet you can read while dictating. It lists the editing commands, then
   example phrases grouped by topic (Structure, Algebra, Calculus, Linear algebra, Engineering, Physics), like a
   printed cheat sheet. It is closed by default. When open, it docks to the right of the composer and scrolls on
